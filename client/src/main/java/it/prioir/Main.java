@@ -37,7 +37,7 @@ public class Main {
             out.println(string);
             string = in.readLine();
             System.out.println(string);    
-        } while (!sentString.equals("EXIT") && !sentString.equals("FINE"));        
+        } while (!sentString.equals("EXIT"));        
 
         scanner.close();
     }
