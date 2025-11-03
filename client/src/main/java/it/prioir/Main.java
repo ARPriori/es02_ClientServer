@@ -10,7 +10,6 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) throws UnknownHostException, IOException {
-        System.out.println("Hello world!");
 
         Scanner scanner = new Scanner(System.in);
         String ip = "";
@@ -27,18 +26,31 @@ public class Main {
         BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
         PrintWriter out = new PrintWriter(s.getOutputStream(), true);
 
-        String sentString = "";
-        String version = in.readLine();
-        System.out.println("\n" + version);
+        String operator = "";
         do {
-            System.out.println("Inserire stringa da trasformare: ");
-            String string = scanner.nextLine();
-            sentString = string.toUpperCase();
-            out.println(string);
-            string = in.readLine();
-            System.out.println(string);    
-        } while (!sentString.equals("EXIT"));        
+            System.out.println("\nOPERAZIONI:\n0. interrompi connessione\n1. somma\n2. sottrazione\n3. moltiplicazione\n4. divisione");
+            System.out.println("Inserire operazione: ");
+            operator = scanner.nextLine();
+            out.println(operator);
+
+            if (operator.equals("0")) {
+                out.println(operator); 
+                System.out.println("Connessione interrotta.");
+                break; 
+            }
+
+            System.out.println("Inserire primo operando: ");
+            String n1 = scanner.nextLine();
+            System.out.println("Inserire secondo operando: ");
+            String n2 = scanner.nextLine();
+            out.println(n1);
+            out.println(n2);
+
+            String response = in.readLine();
+            System.out.println(response);    
+        } while (!operator.equals("0"));        
 
         scanner.close();
+        s.close();
     }
 }

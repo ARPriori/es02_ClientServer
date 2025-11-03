@@ -21,13 +21,75 @@ public class MyThread extends Thread {
             BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
 
-            String s = "";
-            out.println("Welcome - v1.0.0");
+            int operator = 0;
+
             do {
-                s = in.readLine();
-                s = s.toUpperCase();
-                out.println((s.equals("EXIT")) ? "" : s);
-            } while (!s.equals("EXIT"));
+                boolean error = false;
+                String errorMsg = "";
+
+                String operatorString = in.readLine();
+
+                if (operatorString == null) break;
+                try {
+                    operator = Integer.parseInt(operatorString.trim());
+                } catch (NumberFormatException e) {
+                    error = true;
+                    errorMsg = "KO: INVALID_OPERATOR";
+                    out.println(errorMsg); 
+                }
+
+                if(operator == 0) break;
+
+                String n1String = in.readLine();
+                String n2String = in.readLine();
+                float n1 = 0;
+                float n2 = 0;
+
+                try {
+                    n1 = Float.parseFloat(n1String.trim());
+                    n2 = Float.parseFloat(n2String.trim());
+                } catch (NumberFormatException e) {
+                    error = true;
+                    errorMsg = "KO: INVALID_NUMBER";
+                    out.println(errorMsg);
+                    continue;
+                }
+
+                float ris = 0;
+                switch(operator){
+                    case 1:
+                        ris = n1 + n2;
+                        break;
+                    case 2:
+                        ris = n1 - n2;
+                        break;
+                    case 3:
+                        ris = n1 * n2;
+                        break;
+                    case 4:
+                        if(n2 == 0){
+                            error = true;
+                            errorMsg = "KO: DIVISION_BY_ZERO";
+                            out.println(errorMsg);
+                        }else{
+                            ris = n1 / n2;
+                        }
+                        break;
+                    default:
+                        error = true;
+                        errorMsg = "KO: NULL_OPERATOR";
+                        out.println(errorMsg);
+                        continue;
+                }
+
+                if(operator != 0 && !error){
+                    out.println("OK: " + ris);
+                }
+                
+            } while (operator != 0);
+
+            socket.close();
         } catch (Exception e) {}
+
     }
 }
